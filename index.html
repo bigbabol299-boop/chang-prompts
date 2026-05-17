@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHANG</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <section>
+          <p class="eyebrow">Prompt Notes</p>
+          <h1>CHANG</h1>
+        </section>
+        <div class="top-actions">
+          <button class="ghost" id="syncSettingsBtn" type="button">同步设置</button>
+          <button class="ghost" id="lockBtn" type="button">锁定</button>
+          <button class="ghost" id="exportBtn" type="button" title="导出 JSON">导出</button>
+          <label class="ghost file-action" title="导入 JSON">
+            导入
+            <input id="importInput" type="file" accept="application/json" />
+          </label>
+          <button class="primary" id="newBtn" type="button">新建提示词</button>
+        </div>
+      </header>
+
+      <section class="search-band" aria-label="检索提示词">
+        <div class="mode-tabs" role="tablist" aria-label="检索方式">
+          <button class="tab active" data-mode="keyword" type="button">搜索</button>
+          <button class="tab" data-mode="intent" type="button">需求</button>
+        </div>
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="搜索标题、标签、场景或提示词内容" autocomplete="off" />
+          <button id="clearSearchBtn" class="icon-button" type="button" title="清空搜索">×</button>
+        </div>
+        <textarea id="intentInput" class="hidden" rows="3" placeholder="例如：我想让 AI 帮我整理会议纪要，并输出待办事项"></textarea>
+        <div class="quick-tags" id="quickTags" aria-label="常用分类"></div>
+      </section>
+
+      <section class="workspace">
+        <aside class="library-panel" aria-label="提示词列表">
+          <div class="panel-head">
+            <h2>提示词库</h2>
+            <span id="resultCount">0 条</span>
+          </div>
+          <div id="promptList" class="prompt-list"></div>
+        </aside>
+
+        <section class="detail-panel" aria-label="提示词详情">
+          <form id="promptForm" class="editor">
+            <div class="form-grid">
+              <label>
+                标题
+                <input id="titleField" type="text" placeholder="给这个提示词起个名字" required />
+              </label>
+              <label>
+                分类
+                <input id="categoryField" type="text" placeholder="写作 / 编程 / 运营 / 学习" />
+              </label>
+            </div>
+            <label>
+              标签
+              <input id="tagsField" type="text" placeholder="用逗号分隔，例如：总结, 周报, 中文" />
+            </label>
+            <label>
+              适用场景
+              <input id="scenarioField" type="text" placeholder="什么时候用它最合适" />
+            </label>
+            <label class="prompt-field">
+              提示词内容
+              <textarea id="contentField" rows="12" placeholder="把完整提示词写在这里。可以使用 {{主题}}、{{资料}} 这类变量。"></textarea>
+            </label>
+            <div class="editor-actions">
+              <button id="copyBtn" class="primary" type="button">复制提示词</button>
+              <button id="duplicateBtn" class="ghost" type="button">复制一份</button>
+              <button id="deleteBtn" class="danger" type="button">删除</button>
+              <p id="saveState" role="status">已自动保存</p>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <section class="lock-screen" id="lockScreen" aria-label="解锁 CHANG">
+      <form class="lock-card" id="unlockForm">
+        <p class="eyebrow">Encrypted Sync</p>
+        <h2>CHANG</h2>
+        <p class="lock-copy">输入共享密码后进入提示词库。提示词会在浏览器里加密，再同步到 Supabase。</p>
+        <label>
+          共享密码
+          <input id="passwordField" type="password" autocomplete="current-password" placeholder="输入你的共享密码" required />
+        </label>
+        <button class="primary" type="submit">解锁</button>
+        <p id="unlockState" class="form-note" role="status">忘记密码将无法恢复已加密的云端数据。</p>
+      </form>
+    </section>
+
+    <dialog class="settings-dialog" id="settingsDialog">
+      <form method="dialog" class="settings-card" id="settingsForm">
+        <div class="dialog-head">
+          <div>
+            <p class="eyebrow">Supabase</p>
+            <h2>同步设置</h2>
+          </div>
+          <button class="icon-button" value="cancel" type="submit" title="关闭">×</button>
+        </div>
+        <label>
+          Supabase URL
+          <input id="supabaseUrlField" type="url" placeholder="https://xxxx.supabase.co" />
+        </label>
+        <label>
+          Supabase anon key
+          <textarea id="supabaseKeyField" rows="4" placeholder="粘贴 Project API keys 里的 anon public key"></textarea>
+        </label>
+        <p class="form-note">这些配置只保存在当前浏览器。共享密码不会保存，也不会上传。</p>
+        <div class="editor-actions">
+          <button class="primary" id="saveSettingsBtn" value="default" type="submit">保存设置</button>
+          <button class="ghost" id="clearSettingsBtn" type="button">清空设置</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="promptCardTemplate">
+      <button class="prompt-card" type="button">
+        <span class="card-category"></span>
+        <strong class="card-title"></strong>
+        <span class="card-scenario"></span>
+        <span class="card-tags"></span>
+      </button>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
